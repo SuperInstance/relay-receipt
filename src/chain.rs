@@ -173,7 +173,7 @@ impl RelayChain {
     pub fn fact_head(&self) -> Digest {
         self.hops
             .last()
-            .map_or_else(|| self.origin.content_digest, |h| h.outgoing_fact_digest)
+            .map_or(self.origin.content_digest, |h| h.outgoing_fact_digest)
     }
 
     /// The honest-core chain head: SHA-256 chain over the origin (as genesis)
