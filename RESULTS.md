@@ -1,7 +1,8 @@
 # relay-receipt 0.1.0 — Stage 1 results
 
 Date: 2026-12-30. Toolchains: rustc 1.99.1 (stable) and 1.70.0 (MSRV).
-Scope: stage 1 only — origin-centric relay primitive. publish = false.
+Scope: stage 1 only — origin-centric relay primitive. publish = false at
+this run (stage 1 later published as 0.1.0/0.1.1; see the stage-2 section).
 
 ## [measured]
 
@@ -153,7 +154,9 @@ assumed until stage 2 defines per-edge translation codes.
 # relay-receipt 0.2.0 — Stage 2 results
 
 Date: 2026-12-31. Toolchains: rustc 1.99.1 (stable), 1.70.0 (MSRV), clippy
-1.101. The 0.1.1 API and verdicts are unchanged. Nothing was published.
+1.101. The 0.1.1 API and verdicts are unchanged. This run did not publish;
+root gated and published 0.2.0 on crates.io (2027-01-01). 0.2.1 is a
+prose-hygiene patch; no code change.
 
 Pre-registration hash, frozen before the first stage-2 test and unchanged
 after the run:
