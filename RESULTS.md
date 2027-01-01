@@ -149,3 +149,81 @@ crates.io API probe returned 403 (blocked), so it could not be independently
 re-verified here.
 - `edge_trust_weight` is an opaque u64 (higher = more trusted); no scale is
 assumed until stage 2 defines per-edge translation codes.
+
+# relay-receipt 0.2.0 — Stage 2 results
+
+Date: 2026-12-31. Toolchains: rustc 1.99.1 (stable), 1.70.0 (MSRV), clippy
+1.101. The 0.1.1 API and verdicts are unchanged. Nothing was published.
+
+Pre-registration hash, frozen before the first stage-2 test and unchanged
+after the run:
+
+```text
+9f89231d8cbe7e3db0972ecf7f1a61a305b28fb78c98d2b19dbc866a705558b7  PRE-REGISTRATION.md
+```
+
+## [measured]
+
+### Test counts
+
+| Suite | Tests |
+|---|---|
+| `tests/relay.rs` | 9/9 |
+| `tests/negative.rs` | 11/11 |
+| `tests/golden.rs` | 2/2 |
+| `tests/determinism.rs` | 3/3 |
+| `tests/stage2.rs` | 7/7 |
+| `tests/kills_stage2.rs` | 4/4 |
+| README doctest | 1/1 |
+| **Total `cargo test`** | **37/37** |
+
+The prior 26/26 stage-1 tests still pass, including the golden pins. Stable
+`cargo test` 37/37. `cargo +1.70.0 test --locked` 37/37.
+`cargo +1.101 clippy --all-targets -- -D warnings` clean.
+`cargo fmt --check` clean.
+
+Sample consumer re-gate: `niche-lineage` 0.1.0, pointed at this 0.2.0 path
+instead of the published `=0.1.1` pin, passed 14/14. The published pin
+itself was not changed.
+
+### Byte-identical roundtrip
+
+The frozen A->B->C chain persisted with `to_bytes`, decoded with
+`from_bytes`, and re-encoded. The second image equalled the first.
+Count `1/1`.
+
+### Kill results
+
+| Kill | Measured | Status |
+|---|---|---|
+| K-tamper: last byte of the persisted image flipped | decode refused 1/1 | HELD |
+| K-replay: stored verdict rewritten to `ViewFromNowhere` while the chain re-derives `Relayed` | replay refused 1/1; stored verdict not returned | HELD |
+| K-sig: hop signed under key `0xB2`, verified under key `0xC3` | refused 1/1 (`Forged`) | HELD |
+| K-nowhere: shared fact with no chain, including a real fact-head digest | `ViewFromNowhere` 2/2; never `Relayed` | HELD |
+
+Existing 0.1.1 kill tests were not edited.
+
+### Additional holds
+
+- Clean anchored replay returned re-derived `Relayed` 1/1.
+- Matching signature verified 1/1.
+- Matching filter witness cross-checked 1/1.
+- Witness receipt for a different hop refused 1/1.
+- Trailing byte refused on decode 1/1.
+
+## What stayed [design]
+
+- Ed25519 / public-key signatures. Stage 2 signatures are keyed commitments.
+- Tick monotonicity and cadence checks.
+- Per-edge translation codes.
+- receipt-ledger `Ledger` integration for relay hops.
+- A dependency on the `witness-receipt` crate. Filter cross-check is local.
+
+## Honest limits
+
+A keyed commitment proves that the holder of the registered key bound the
+named agent id to the record digest. It does not prove public-key identity,
+perception, or post-compromise security. Anchored replay trusts the named
+anchor; a consistent rewrite that also replaces the out-of-band anchor is
+outside this crate. The certificate still does not prove a relay was
+faithful.

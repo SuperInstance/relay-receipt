@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.70"
 name = "relay-receipt"
-version = "0.1.1"
+version = "0.2.0"
 build = false
 publish = true
 autolib = false
@@ -55,6 +55,14 @@ path = "tests/golden.rs"
 [[test]]
 name = "determinism"
 path = "tests/determinism.rs"
+
+[[test]]
+name = "stage2"
+path = "tests/stage2.rs"
+
+[[test]]
+name = "kills_stage2"
+path = "tests/kills_stage2.rs"
 
 [dependencies.honest-core]
 version = "=0.1.2"

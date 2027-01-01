@@ -41,6 +41,19 @@ impl PerspectiveFilter {
             put_str(out, s);
         }
     }
+
+    /// Canonical bytes of this filter: emphasized labels, then dropped
+    /// labels. The same annotation always produces the same bytes.
+    pub fn encode_vec(&self) -> Vec<u8> {
+        let mut s = crate::origin::VecSink(Vec::new());
+        self.encode(&mut s);
+        s.0
+    }
+
+    /// SHA-256 of [`PerspectiveFilter::encode_vec`].
+    pub fn digest(&self) -> honest_core::Digest {
+        receipt_ledger::payload_sha256(&self.encode_vec())
+    }
 }
 
 /// One relay hop: agent `relayer_id` received a fact, applied a perspective

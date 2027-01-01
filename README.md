@@ -102,18 +102,41 @@ the two trust roots for out-of-band verification. Content digests are
 `ROFN1`/`RRCP1`, length-prefixed UTF-8, little-endian integers, no floats), so
 the same relay always produces the same bytes.
 
+## Stage 2
+
+0.2.0 adds four capabilities. The 0.1.1 types, `verify_relayed`, and the
+three verdicts are unchanged.
+
+- **Persistence.** `RelayChain::to_bytes` writes a canonical `RLYCH1` image.
+  `RelayChain::from_bytes` and `decode_chain` are strict readers: truncated,
+  trailing, non-canonical, or tampered bytes are refused. A successful
+  decode re-encodes to the same bytes.
+- **Anchored replay.** `replay_anchored` re-walks a persisted image from a
+  named `honest_core::Anchor` through honest-core's `Verifier`, then
+  re-derives `verify_relayed`. The verdict stored in the image is compared
+  and discarded. A stored verdict that differs from the re-derived verdict
+  is refused. The stored verdict is never the result.
+- **Agent signatures.** `sign_record` / `verify_signature` bind an agent id
+  to an origin or hop digest with a keyed commitment (SHA-256 over a
+  sub-domain, the key, the agent id, and the record digest). A forged
+  commitment, including verification under the wrong key, is refused.
+- **Witness cross-check of filters.** A `FilterWitness` attests one hop's
+  filter digest under a witness key. `cross_check` recomputes the hop
+  digest and the filter digest and refuses a mismatch.
+
 ## What this does not do
 
-- It does not judge whether a relay was *faithful* — only whether its
-  provenance is present and unbroken. The perspective filter is the teller's
-  own annotation; whether the emphasis was warranted is a trust question for
-  later stages.
-- It does not distribute anchors yet; `anchor()` exposes them, anchored replay
-  verification is the next stage.
-- It does not persist or decode chain images; encodings are deterministic,
-  storage comes later.
-- It does not authenticate agents beyond "names someone" — there is no key
-  or signature story here yet.
+- It does not judge whether a relay was *faithful*. A witness receipt can
+  attest that the recorded filter matches the hop; whether the emphasis was
+  warranted remains a trust question.
+- Signatures are keyed commitments, not Ed25519 and not public-key
+  signatures. They prove key possession and the binding to the named agent
+  and record. They do not prove identity against a public key, and they do
+  not survive key compromise. Ed25519 stays `[design]`.
+- Tick monotonicity, per-edge translation codes, and receipt-ledger
+  `Ledger` integration stay `[design]`.
+- This crate does not depend on `witness-receipt`. The filter witness is a
+  local attestation.
 
 MSRV 1.70, no unsafe, zero dependencies beyond the family's own `honest-core`
 and `receipt-ledger`.

@@ -38,28 +38,41 @@
 //! honest-core's closed `Verdict`/`Refusal` vocabulary. Nothing here
 //! reimplements the family's chain.
 //!
+//! Stage 2 adds persistence, anchored replay, keyed-commitment signatures,
+//! and witness cross-checking of filters. The 0.1.1 verdicts are unchanged.
+//!
 //! ## What this does not do
 //!
-//! - It does not distribute anchors out of band; `RelayChain::anchor()`
-//!   exposes them, anchored replay verification is the next stage.
-//! - It does not decode persisted images; encodings are canonical and
-//!   deterministic, persistence comes later.
 //! - It does not judge whether a relay was *faithful* — only whether its
-//!   provenance is present and unbroken. The filter says what was emphasized;
-//!   whether that was right is a trust question for later stages.
+//!   provenance is present and unbroken. A witness receipt can attest that
+//!   a filter annotation matches the hop; whether the emphasis was warranted
+//!   remains a trust question.
+//! - Signatures are keyed commitments, not Ed25519. See [`sign`].
+//! - Tick monotonicity, per-edge translation codes, and receipt-ledger
+//!   `Ledger` integration stay later work.
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
 pub mod chain;
 pub mod origin;
+pub mod persist;
 pub mod relay;
+pub mod replay;
+pub mod sign;
 pub mod verify;
+pub mod witness;
 
 pub use chain::{ChainFault, HopDrift, HopReport, ProvenancePath, RelayChain};
 pub use origin::OriginFact;
+pub use persist::{decode_chain, encode_chain, DecodeError, PersistedChain, MAGIC};
 pub use relay::{PerspectiveFilter, RelayReceipt};
+pub use replay::{replay_anchored, replay_persisted, ReplayFault};
+pub use sign::{
+    sign_record, verify_signature, AgentSignature, RelayKey, SignatureFault, SIGN_DOMAIN,
+};
 pub use verify::{verify_relayed, PresentedFact, RelayVerdict};
+pub use witness::{FilterWitness, WitnessFault, FILTER_WITNESS_DOMAIN};
 
 /// Domain separator for this crate's chain. Changing it changes every head
 /// (family convention: domain-separated SHA-256 chains).

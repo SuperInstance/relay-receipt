@@ -187,6 +187,18 @@ impl RelayChain {
         self.chain().anchor()
     }
 
+    /// Canonical persisted image of this chain (`RLYCH1`).
+    pub fn to_bytes(&self) -> Vec<u8> {
+        crate::persist::encode_chain(self)
+    }
+
+    /// Strict decode of a persisted image. Refuses non-canonical and
+    /// tampered bytes. The stored verdict inside the image is not trusted;
+    /// use [`crate::replay_anchored`] to re-derive it.
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self, crate::persist::DecodeError> {
+        Ok(crate::persist::decode_chain(bytes)?.chain)
+    }
+
     /// Rebuild the honest-core chain: origin as genesis, every hop as a row.
     fn chain(&self) -> Chain<'static> {
         let mut c = Chain::new(crate::DOMAIN, &self.origin.encode_vec());
