@@ -1,0 +1,11 @@
+/home/proart/tmp/meta-relay-receipt/target/debug/deps/receipt_ledger-56b24183cd53163e.d: /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/lib.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/ledger.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/receipt.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/render.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/replay.rs
+
+/home/proart/tmp/meta-relay-receipt/target/debug/deps/libreceipt_ledger-56b24183cd53163e.rlib: /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/lib.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/ledger.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/receipt.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/render.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/replay.rs
+
+/home/proart/tmp/meta-relay-receipt/target/debug/deps/libreceipt_ledger-56b24183cd53163e.rmeta: /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/lib.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/ledger.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/receipt.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/render.rs /home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/replay.rs
+
+/home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/lib.rs:
+/home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/ledger.rs:
+/home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/receipt.rs:
+/home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/render.rs:
+/home/proart/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/receipt-ledger-0.1.0/src/replay.rs:
